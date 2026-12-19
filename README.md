@@ -83,7 +83,7 @@ Open <http://localhost:3000>.
 
 The site is static and needs no environment variables.
 
-1. **Data file:** `data/raw/` and `public/data/patients.json` are git-ignored because the dataset licence has not been checked yet. After you confirm the Kaggle licence allows redistribution, remove the `/public/data/patients.json` line from `.gitignore` and commit the file. Without it, **Cari pasien** shows "Data pasien gagal dimuat."
+1. **Data file:** `public/data/patients.json` is committed, so a deploy from Git includes the patient data (the dataset is CC0, see below). Only the raw CSV in `data/raw/` is git-ignored; after changing it, run `npm run prepare-data` and commit the regenerated JSON.
 2. Deploy with either of these:
    - **Vercel dashboard:** push the project to GitHub, then go to vercel.com → *Add New… → Project* → import the repository. Framework preset: **Next.js**. Keep the default build settings.
    - **Vercel CLI:**
@@ -114,4 +114,4 @@ tests/                 Vitest suites mirroring src/ and scripts/
 
 ## Data source
 
-*Healthcare Dataset* by Kaggle user `prasad22` — <https://www.kaggle.com/datasets/prasad22/healthcare-dataset>. The site uses only name, age, gender, blood type and medical condition. Check the dataset page for its licence and how it was generated before citing it in the report.
+*Healthcare Dataset* by Kaggle user `prasad22` — <https://www.kaggle.com/datasets/prasad22/healthcare-dataset>. Licence: CC0 Public Domain. The dataset page describes it as synthetic data. The site uses only name, age, gender, blood type and medical condition.
